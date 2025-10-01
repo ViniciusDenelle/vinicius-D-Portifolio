@@ -1,6 +1,8 @@
 const body = document.querySelector('body')
 const cabeçalho = document.querySelector('header')
 const nav = document.querySelector('nav')
+const secaos = document.querySelectorAll('section')
+const linksNav = document.querySelectorAll('.header__navegação__lista li a')
 
 // navbar
 
@@ -53,6 +55,7 @@ if(window.location.pathname == "/index.html"){
 const btnHamburguer = document.querySelector('.menu__hamburguer')
 const navegação = document.querySelector('.header__navegação__lista')
 
+
 let menuHamburguerAberto = false
 
 btnHamburguer.addEventListener('click', abrirMenu)
@@ -66,6 +69,20 @@ function abrirMenu(){
     menuHamburguerAberto = !menuHamburguerAberto
 
 }
+
+// fechar menu ao clicar em um link
+
+linksNav.forEach(link =>{
+
+    link.addEventListener('click', () =>{
+        
+        if(navegação.classList.contains('aparecer-menu')){
+            abrirMenu()
+        }
+
+    })
+
+})
 
 // fechar menu
 
@@ -105,9 +122,6 @@ window.onscroll = () =>{
 
     })
 }
-
-const secaos = document.querySelectorAll('section')
-const linksNav = document.querySelectorAll('.header__navegação__lista li a')
 
 // fim meu transparente
 
@@ -158,6 +172,7 @@ function aparecerModal(id){
         
         if(modal.id == ID){
             modal.classList.toggle("aparecer-modal")
+
         }
     })
 
@@ -172,6 +187,29 @@ btnFecharModal.forEach(btn =>{
         })
     })
 })
+
+const scrollModal = document.querySelectorAll('.modal__conteudo')
+
+scrollModal.forEach(modal =>{
+
+    modal.addEventListener('scroll', modal =>{
+    
+        const imagem = document.querySelectorAll('.aparecer-modal .modal__imagen')
+        const indicadores = document.querySelectorAll('.aparecer-modal .ponto')
+    
+        for(i = 0; i < imagem.length; i++ ){
+            let offset = imagem[i].offsetLeft
+    
+            if(offset == modal.target.scrollLeft){
+                indicadores.forEach( ponto => ponto.classList.remove('ativo') )
+                indicadores[i].classList.add('ativo')
+            }
+        }
+    
+    })
+
+})
+
 
 // fim seção trabalhos
 
